@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Biblioteca.Views.ListOfBooks"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource OffBlack}}"
+             x:Name="ListaDeLivros"
+             Title="Acervo de Livros">
+    
+    <Grid RowDefinitions="Auto, *, Auto" Padding="10">
+        
+        <!-- Search Bar Section -->
+        <Border Grid.Row="0" Margin="5,0,5,15" Style="{StaticResource CardStyle}" Padding="0">
+            <SearchBar Placeholder="Pesquisar por título ou autor..."
+                       Text="{Binding SearchText}"
+                       SearchCommand="{Binding BuscarLivrosCommand}"
+                       BackgroundColor="Transparent"
+                       CancelButtonColor="{StaticResource Primary}"/>
+        </Border>
+
+        <!-- Books List with RefreshView -->
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding IsBusy}"
+                     Command="{Binding LoadLivrosCommand}">
+            <CollectionView 
+                ItemsSource="{Binding Livros}" 
+                SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}" Margin="5,2">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer 
+                                    Command="{Binding BindingContext.LivroTappedCommand, Source={x:Reference ListaDeLivros}}" 
+                                    CommandParameter="{Binding .}"/>
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="70, *" ColumnSpacing="15" Padding="5">
+                                <!-- Placeholder for Book Cover Icon -->
+                                <Border Grid.Column="0" 
+                                        BackgroundColor="{StaticResource Secondary}" 
+                                        StrokeShape="RoundRectangle 12"
+                                        HeightRequest="70" WidthRequest="70">
+                                    <Label Text="📖" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                </Border>
+                                
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                    <Label Text="{Binding Titulo}" 
+                                           FontAttributes="Bold" 
+                                           FontSize="18" 
+                                           LineBreakMode="TailTruncation"
+                                           TextColor="{AppThemeBinding Light={StaticResource MidnightBlue}, Dark={StaticResource White}}"/>
+                                    <Label Text="{Binding Autor}" 
+                                           FontSize="14" 
+                                           TextColor="{StaticResource Gray500}"/>
+                                    
+                                    <Grid ColumnDefinitions="*, Auto" Margin="0,5,0,0">
+                                        <Border Grid.Column="0" 
+                                                BackgroundColor="{StaticResource Gray200}" 
+                                                Padding="10,4" 
+                                                HorizontalOptions="Start"
+                                                StrokeShape="RoundRectangle 6">
+                                            <Label Text="{Binding Genero}" FontSize="11" TextColor="{StaticResource Gray600}" FontAttributes="Bold"/>
+                                        </Border>
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Preco, StringFormat='R$ {0:F2}'}" 
+                                               FontSize="16" 
+                                               FontAttributes="Bold" 
+                                               TextColor="{StaticResource Primary}" 
+                                               VerticalOptions="Center"/>
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                
+                <!-- Empty State -->
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Padding="50" Spacing="15">
+                        <Label Text="📚" FontSize="80" HorizontalOptions="Center" Opacity="0.5"/>
+                        <Label Text="Nenhum livro encontrado" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{StaticResource Gray500}"/>
+                        <Label Text="Tente buscar por outro termo ou cadastre um novo livro." HorizontalTextAlignment="Center" TextColor="{StaticResource Gray400}"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Add Button -->
+        <Button Grid.Row="2"
+                Text="Adicionar Novo Livro"
+                x:Name="BtnAddBook"
+                Margin="10,15,10,10"
+                BackgroundColor="{StaticResource Primary}"
+                Clicked="BtnAddBook_Clicked"/>
+    </Grid>
+        
+</ContentPage>

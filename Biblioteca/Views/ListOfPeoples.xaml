@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Biblioteca.Views.ListOfPeoples"
+             x:Name="ListDePessoas"
+             xmlns:model="clr-namespace:Biblioteca.Model"
+             xmlns:viewModel="clr-namespace:Biblioteca.ViewModel"
+             Title="Lista de pessoas">
+        <Grid RowDefinitions="auto,*,auto" Padding="5 0">
+            <SearchBar 
+                    Grid.Row="0"
+                    Placeholder="Buscar Usuário"
+                    Text="{Binding SearchText, Mode=TwoWay}"
+                    SearchCommand="{Binding BuscarPessoasCommand}"
+                    />
+            <ScrollView
+                    Grid.Row="1">
+                <CollectionView 
+                    x:Name="LstPessoas" 
+                    SelectionMode="Single"
+                    ItemsSource="{Binding ListPessoa}"
+                    SelectionChangedCommand="{Binding SelectedMemberCommand}"
+                    SelectionChangedCommandParameter="{Binding x:DataType='CollectionView', Source={RelativeSource Self}, Path=SelectedItem}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardStyle}" Margin="5,2">
+                                <Grid ColumnDefinitions="auto,auto">
+                                    <Label 
+                                        Text="🙎🏾‍♂️"
+                                        FontSize="30"
+                                        Grid.Column="0"
+                                        VerticalTextAlignment="Center"
+                                                />
+                                    <VerticalStackLayout Padding="10" Margin="0,0,0,10" Grid.Column="1" VerticalOptions="Center">
+                                        <Label 
+                                            x:Name="NomeLabel" 
+                                            Text="{Binding Nome}"/>
+                                        <Label 
+                                            x:Name="TelefoneLabel" 
+                                            Text="{Binding Telefone}" 
+                                            Margin="0,1,0,0"
+                                            FontSize="10"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </ScrollView>
+            <Button Text="Add People"
+                    x:Name="BtnAddPeople"
+                    Grid.Row="2"
+                    Command="{Binding NewMemberCommand}"
+                    VerticalOptions="End"
+                    HorizontalOptions="End" />
+        </Grid>
+</ContentPage>

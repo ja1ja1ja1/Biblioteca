@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:bottomSheet="clr-namespace:Syncfusion.Maui.Toolkit.BottomSheet;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:vm="clr-namespace:Biblioteca.ViewModel"
+             x:Class="Biblioteca.Views.DetailsPeople"
+             x:Name="PaginaDetalhes"
+             Title="Detalhes">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem 
+            Text="Alugar" 
+            Command="{Binding AlugarLivroCommand}"/>
+    </ContentPage.ToolbarItems>
+    <ScrollView>
+        <Grid>
+            <Grid Padding="10" RowDefinitions="auto,auto" RowSpacing="5">
+                <Border x:Name="DadosUsuario" Padding="10" Grid.Row="0">
+                    <Grid ColumnDefinitions="auto,*" RowDefinitions="auto,auto,auto,auto,auto" RowSpacing="10" ColumnSpacing="5">
+                        <Label
+                            Text="Dados"
+                            HorizontalTextAlignment="Center"
+                            FontSize="Large"
+                            Grid.Row="0"
+                            Grid.ColumnSpan="2"
+                            />      
+                        <Label 
+                            Grid.Column="0"
+                            Grid.Row="1"
+                            Text="Nome"
+                            VerticalOptions="Center" />
+                        <Label 
+                            Grid.Column="1"
+                            Grid.Row="1"
+                            Text="{Binding Nome}"
+                            VerticalOptions="Center" />
+                        <Label 
+                            Grid.Column="0"
+                            Grid.Row="2"
+                            Text="Email"
+                            VerticalOptions="Center" />
+                        <Label 
+                            Grid.Column="1"
+                            Grid.Row="2"
+                            Text="{Binding Email}"
+                            VerticalOptions="Center" />
+                        <Label 
+                            Grid.Column="0"
+                            Grid.Row="3"
+                            Text="Telefone"
+                            VerticalOptions="Center" />
+                        <Label 
+                            Grid.Column="1"
+                            Grid.Row="3"
+                            Text="{Binding Telefone}"
+                            VerticalOptions="Center" />
+                        <Label 
+                            Grid.Column="0"
+                            Grid.Row="4"
+                            Text="Endereço"
+                            VerticalOptions="Center" />
+                        <Label 
+                            Grid.Column="1"
+                            Grid.Row="4"
+                            Text="{Binding Endereco}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <Border x:Name="InfoUsuario" Padding="10" Grid.Row="1">
+                    <Grid ColumnDefinitions="*" RowDefinitions="auto,auto,auto,auto" >
+
+                        <Label
+                            Text="Livros alugados"
+                            FontAttributes="Bold"
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            />
+                        <CollectionView
+                            Grid.Row="2"
+                            ItemsSource="{Binding AluguelHistorico}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnSpacing="5" RowDefinitions="auto,auto,auto,auto,auto" ColumnDefinitions="0.5*,0.5*">
+                                        <Border Margin="0,10" Grid.Row="0" Grid.ColumnSpan="2" HeightRequest="1"></Border>
+
+                                        <Label 
+                                            FontSize="12"
+                                            Text="{Binding Titulo}"
+                                            Grid.Column="0" Grid.Row="1"
+                                        />
+                                        <Label
+                                            FontSize="12"
+                                            Text="{Binding Autor}"
+                                            Grid.Column="1" Grid.Row="1"
+                                        />
+                                        <FlexLayout Grid.Row="2" Grid.Column="0">
+                                            <Label 
+                                                FontSize="12"
+                                                Text="Alugado em:"
+                                            />
+                                            <Label 
+                                                FontSize="12"
+                                                Text="{Binding DataEmprestimo, StringFormat='{0:dd/MM/yyyy}'}"
+                                                />
+                                        </FlexLayout>
+                                        <FlexLayout Grid.Row="2" Grid.Column="1">
+                                            <Label 
+                                                FontSize="12"
+                                                Text="Devolução em:"
+                                            />
+                                            <Label 
+                                                FontSize="12"
+                                                Text="{Binding DataVencimento, StringFormat='{0:dd/MM/yyyy}'}"
+                                                />
+                                        </FlexLayout>
+                                        
+                                        <VerticalStackLayout Grid.Column="0" Grid.Row="3">
+                                            <FlexLayout JustifyContent="SpaceBetween">
+                                                <HorizontalStackLayout>
+                                                    <Label
+                                                        FontSize="12"
+                                                        Text="Entrega:"
+                                                        />
+                                                    <Label
+                                                        Text="Pendente"
+                                                        TextColor="Red"
+                                                        FontSize="12">
+                                                        <Label.Triggers>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding StatusDevolucao}" Value="True">
+                                                                <Setter Property="Text" Value="{Binding DataRecebido, StringFormat='{0:dd/MM/yyyy}'}"/>
+                                                                <Setter Property="TextColor" Value="Black"/>
+                                                            </DataTrigger>
+                                                        </Label.Triggers>
+                                                    </Label>
+                                                </HorizontalStackLayout>
+                                            </FlexLayout>
+                                            
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Column="1" Grid.Row="3">
+                                            <FlexLayout JustifyContent="SpaceBetween">
+                                                <HorizontalStackLayout>
+                                                    <Label
+                                                        FontSize="12"
+                                                        Text="Doação:"
+                                                        />
+                                                    <Label
+                                                        Text="{Binding Doacao}"
+                                                        FontSize="12"
+                                                        >
+                                                        <Label.Triggers>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding StatusDoacao}" Value="False">
+                                                                <Setter Property="TextColor" Value="Red"/>
+                                                            </DataTrigger>
+                                                        </Label.Triggers>
+                                                    </Label>
+
+                                                </HorizontalStackLayout>
+                                            </FlexLayout>
+
+                                        </VerticalStackLayout>
+                                        <Button 
+                                            Grid.Row="4" 
+                                            Grid.Column="0"
+                                            FontSize="12"
+                                            Padding="5"
+                                            CornerRadius="5"
+                                            MinimumHeightRequest="0"
+                                            Command="{Binding BindingContext.EntregarLivroCommand, Source={x:Reference PaginaDetalhes}}"
+                                            CommandParameter="{Binding .}"
+                                            Text="Livro Entregue">
+                                            <Button.Triggers>
+                                                <DataTrigger TargetType="Button" Binding="{Binding StatusDevolucao}" Value="True">
+                                                    <Setter Property="IsVisible" Value="False"/>
+                                                </DataTrigger>
+                                            </Button.Triggers>
+                                        </Button>
+                                        <Button 
+                                            Grid.Row="4" 
+                                            Grid.Column="1"
+                                            FontSize="12"
+                                            Padding="5"
+                                            CornerRadius="5"
+                                            MinimumHeightRequest="0"
+                                            Command="{Binding BindingContext.EntregarDoacaoCommand, Source={x:Reference PaginaDetalhes}}"
+                                            CommandParameter="{Binding .}"
+                                            Text="Doação Entregue">
+                                            <Button.Triggers>
+                                                <DataTrigger TargetType="Button" Binding="{Binding StatusDoacao}" Value="True">
+                                                    <Setter Property="IsVisible" Value="False"/>
+                                                </DataTrigger>
+                                            </Button.Triggers>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </Border>
+            </Grid>
+            <bottomSheet:SfBottomSheet x:Name="bottomSheet" Background="{AppThemeBinding Light=#F8F8F8, Dark=#333}"  IsOpen="{Binding AbrirBottomSheet}" HalfExpandedRatio="0.8" ContentPadding="10">
+                <bottomSheet:SfBottomSheet.BottomSheetContent >
+                    <Grid RowDefinitions="auto,auto,auto,auto" RowSpacing="20">
+                        <Grid Grid.Row="0" RowDefinitions="auto,auto,auto">
+                            <Label 
+                                Grid.Row="0"
+                                Text="Alugar livro"
+                                FontSize="20"
+                                Margin="0,0,0,20"
+                                FontAttributes="Bold"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Row="1" IsVisible="{Binding MostrarAreaPesquisaLivro}">
+                                <SearchBar HeightRequest="50"
+                                   Placeholder="Buscar Livro"
+                                   Text="{Binding TextSearch}"
+                                   SearchCommand="{Binding BuscarLivrosCommand}"
+                                   SearchCommandParameter="{Binding Source={RelativeSource Self}, Path=Text}"/>
+                                <CollectionView SelectionMode="Single" 
+                                                ItemsSource="{Binding ListaLivros}" 
+                                                Grid.Column="0" Grid.Row="3" 
+                                                Margin="5"
+                                                SelectionChangedCommand="{Binding LivroTappedCommand}"
+                                                SelectionChangedCommandParameter="{Binding x:DataType='CollectionView', Source={RelativeSource Self}, Path=SelectedItem}">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <VerticalStackLayout>
+                                                <Label Text="{Binding Titulo}" FontAttributes="Bold" FontSize="14"/>
+                                                <Label Text="{Binding Autor}" FontSize="10"/>
+                                            </VerticalStackLayout>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                                <Grid Grid.Row="4" IsVisible="{Binding MostrarInfoLivroPesquisado}">
+                                    <Border Padding="10">
+                                        <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto" BindingContext="{Binding }" ColumnDefinitions="auto,*" ColumnSpacing="5">
+                                            <Label 
+                                                Text="{Binding Titulo}"
+                                                Grid.ColumnSpan="2"
+                                                Grid.Column="0"
+                                                Grid.Row="0"
+                                                VerticalOptions="Center"
+                                                HorizontalTextAlignment="Center"
+                                                FontSize="18"
+                                                FontAttributes="Bold"
+                                                Margin="0,0,0,10"/>
+                                            <Label
+                                                Grid.Column="0"
+                                                Grid.Row="1"
+                                                Text="Autor: "
+                                                FontAttributes="Bold"
+                                                    />
+                                            <Label 
+                                                Grid.Column="1"
+                                                Grid.Row="1"
+                                                    Text="{Binding Autor}"
+                                                    VerticalOptions="Center" 
+                                                    HorizontalOptions="Start" />
+                                            <Label
+                                                Grid.Column="0"
+                                                Grid.Row="2"
+                                                Text="genero: "
+                                                FontAttributes="Bold"
+                                                    />
+                                            <Label 
+                                                Grid.Column="1"
+                                                Grid.Row="2"
+                                                    Text="{Binding Genero}"
+                                                    VerticalOptions="Center" 
+                                                    HorizontalOptions="Start" />
+                                            <Label
+                                                Grid.Column="0"
+                                                Grid.Row="3"
+                                                Text="Preço: "
+                                                FontAttributes="Bold"
+                                                    />
+                                            <Label 
+                                                Grid.Column="1"
+                                                Grid.Row="3"
+                                                    Text="{Binding Preco}"
+                                                    VerticalOptions="Center" 
+                                                    HorizontalOptions="Start" />
+                                            <Label
+                                                Grid.Column="0"
+                                                Grid.Row="4"
+                                                Text="Descrição: "
+                                                FontAttributes="Bold"
+                                                    />
+                                            <Label 
+                                                Grid.Column="1"
+                                                Grid.Row="4"
+                                                    Text="{Binding Descricao}"
+                                                    VerticalOptions="Center" 
+                                                    HorizontalOptions="Start" />
+                                            <Label
+                                                Grid.Column="0"
+                                                Grid.Row="5"
+                                                Text="Quantidade: "
+                                                FontAttributes="Bold"
+                                                    />
+                                            <Label 
+                                                Grid.Column="1"
+                                                Grid.Row="5"
+                                                Text="{Binding Quantidade}"
+                                                VerticalOptions="Center" 
+                                                HorizontalOptions="Start" />
+                                            <Button Grid.Row="6" Grid.ColumnSpan="2" 
+                                                    Text="Confirmar" 
+                                                    MinimumHeightRequest="0" 
+                                                    HeightRequest="30"
+                                                    FontSize="12"
+                                                    Margin="10"
+                                                    Command="{Binding ConfirmarLivroCommand}"
+                                                    />
+                                        </Grid>
+
+                                    </Border>
+                                </Grid>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="2" IsVisible="{Binding MostrarLivroPesquisado}">
+                                <FlexLayout AlignItems="Center" JustifyContent="SpaceBetween">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Titulo}" FontAttributes="Bold" FontSize="14"/>
+                                        <Label Text="{Binding Autor}" FontSize="10"/>
+                                    </VerticalStackLayout>
+                                    <Button
+                                        Text="X"
+                                        MinimumHeightRequest="0"
+                                        HeightRequest="30"
+                                        />
+                                </FlexLayout>
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Grid Grid.Row="1">
+                            <VerticalStackLayout>
+                                <Label 
+                                    Text="Data de Entrega"
+                                    />
+                                <DatePicker Date="{Binding DataValidade}"/>   
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Grid Grid.Row="2">
+                            <VerticalStackLayout>
+                                <Picker
+                                    Title="Item para doar"
+                                    ItemsSource="{Binding ListaDoacao}"
+                                    SelectedItem="{Binding Doacao, Mode=TwoWay}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Grid Grid.Row="3">
+                            <Button
+                                MinimumHeightRequest="0"
+                                Text="Alugar"
+                                Command="{Binding ConfirmarAluguelCommand}"
+                                />
+                        </Grid>
+                    </Grid>
+                </bottomSheet:SfBottomSheet.BottomSheetContent>
+            </bottomSheet:SfBottomSheet>
+            
+        </Grid>
+    </ScrollView>
+</ContentPage>

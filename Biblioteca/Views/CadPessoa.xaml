@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Biblioteca.ViewModel"
+    xmlns:m="clr-namespace:Biblioteca.Model"
+    x:Class="Biblioteca.Views.CadPessoa"
+    x:Name="CadastroPessoa"
+    Title="Cadastro Usuario">
+    <VerticalStackLayout Padding="10" BindingContext="{Binding PessoaUI, Mode=OneWay}">
+        <Label 
+            Text="Nome"
+            />
+        <Border>
+            <Entry
+                x:Name="TxtNome"
+                Text="{Binding Nome}"
+                Placeholder="Digite o nome"
+                />
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+        </Border>
+        <Label 
+            Text="Email"
+            Margin="0,10,0,0"
+            />
+        <Border>
+            <Entry
+                x:Name="TxtEmail"
+                Text="{Binding Email}"
+                Placeholder="Digite o email"
+            />
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+        </Border>
+        <Label 
+            Text="Telefone"
+            Margin="0,10,0,0"
+            />
+        <Border>
+            <Entry
+                x:Name="TxtTell"
+                Text="{Binding Telefone}"
+                Placeholder="Digite o telefone"
+            />
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+        </Border>
+        <Label 
+            Text="Endereço"
+            Margin="0,10,0,0"
+            />
+        <Border>
+            <Entry
+                x:Name="TxtEndereco"
+                Text="{Binding Endereco}"
+                Placeholder="Digite o endereço"
+            />
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+        </Border>
+        <Button 
+            x:Name="BtnSalvar"
+            Command="{Binding BindingContext.SalvarPessoaCommand, Source={x:Reference CadastroPessoa}}"
+            Margin="0,20,0,0"
+            Text="Salvar"/>
+        <Button 
+            x:Name="BtnExcluir"
+            Command="{Binding BindingContext.BotaoExcluirCommand, Source={x:Reference CadastroPessoa}}"
+            Margin="0,20,0,0"
+            IsVisible="{Binding BindingContext.IsMostrarDel,  Source={x:Reference CadastroPessoa}}"
+            Text="Deletar"/>
+    </VerticalStackLayout>
+</ContentPage>

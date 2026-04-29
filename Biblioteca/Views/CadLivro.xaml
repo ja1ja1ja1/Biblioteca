@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Biblioteca.Views.CadLivro"
+             Title="CadLivro">
+    <ScrollView>
+        <VerticalStackLayout Spacing="10">
+            <VerticalStackLayout>
+                <ImageButton
+                        x:Name="BtnCapa"
+                        WidthRequest="120"
+                        HeightRequest="150"
+                        HorizontalOptions="Center"
+                        Source="{Binding ImagemPath}"
+                        Aspect="Fill"
+                        Command="{Binding AdicionarCapaCommand}"
+                        BackgroundColor="#ccc"
+                        />
+                <Label
+                        Text="Adicionar Capa do Livro"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Start"
+                        Margin="10,0,10,0"/>
+                <VerticalStackLayout Margin="0,10">
+                    <Label
+                            Text="Titulo do livro"
+                            HorizontalOptions="Start"
+                            VerticalOptions="Start"
+                            Margin="10,0,10,0"/>
+                    <Entry 
+                            x:Name="TxtTitulo"
+                            Text="{Binding Titulo}"
+                            Placeholder="Título do Livro"
+                            Margin="10,0,10,0"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout Margin="0,10">
+                    <Label
+                            Text="Autor"
+                            HorizontalOptions="Start"
+                            VerticalOptions="Start"
+                            Margin="10,0,10,0"/>
+                    <Entry 
+                            x:Name="TxtAutor"
+                            Text="{Binding Autor}"
+                            Placeholder="Autor do Livro"
+                            Margin="10,0,10,0"/>
+                </VerticalStackLayout>
+                <Picker 
+                        x:Name="PickerGenero"
+                        ItemsSource="{Binding Generos}"
+                        SelectedItem="{Binding Genero, Mode=TwoWay}"
+                        
+                        Title="Gênero do Livro"
+                        Margin="10,20,10,0"/>
+                <VerticalStackLayout Margin="0,10">
+                    <Label
+                            Text="Descrição"
+                            HorizontalOptions="Start"
+                            VerticalOptions="Start"
+                            Margin="10,0,10,0"/>
+                    <Editor 
+                        Text="{Binding Descricao}"
+                        HeightRequest="100"
+                        Placeholder="Descrição"
+                        Margin="10,0,10,0">
+
+                    </Editor>
+                </VerticalStackLayout>
+                <VerticalStackLayout Margin="0,10">
+                    <Label
+                            Text="Preço"
+                            HorizontalOptions="Start"
+                            VerticalOptions="Start"
+                            Margin="10,0,10,0"/>
+                    <Entry 
+                            x:Name="TxtPreco"
+                            Text="{Binding Preco, StringFormat='{0:N2}'}"
+                            Placeholder="Preço do Livro"
+                            Margin="10,0,10,0"
+                            Keyboard="Numeric"/>
+                </VerticalStackLayout>
+                <Label
+                        Text="Quantidade"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Start"
+                        Margin="10,0,10,0"/>
+                <Grid Margin="0,10" ColumnDefinitions="*,*,*">
+                    <Button 
+                            Grid.Column="0"
+                            WidthRequest="70"
+                            HeightRequest="30"
+                            FontSize="20"
+                            MinimumHeightRequest="0"
+                            Text="-"
+                            Padding="0"
+                            Command="{Binding DiminuirQtdCommand}"/>
+                        <Border
+                            Grid.Column="1"
+                            WidthRequest="70"
+                            HeightRequest="30">
+                            <Label 
+                                x:Name="LblQuantidade"
+                                Text="{Binding Quantidade}"
+                                
+                                HorizontalTextAlignment="Center"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+                        </Border>
+                        <Button   
+                            Grid.Column="2"
+                            Text="+"
+                            WidthRequest="70"
+                            HeightRequest="30"
+                            FontSize="20"
+                            MinimumHeightRequest="0"
+                            Padding="0"
+                            Command="{Binding AumentarQtdCommand}"/>
+
+                </Grid>
+
+            </VerticalStackLayout>
+            <FlexLayout JustifyContent="SpaceAround" Margin="0,20">
+                <Button 
+                    Text="Deletar"
+                    Command="{Binding ExcluirLivroCommand}"
+                    IsVisible="{Binding BtnDel}"
+                    Margin="10,0,10,0"/>
+                <Button 
+                    Text="Salvar"
+                    Command="{Binding SalvarLivroCommand}"
+                    Margin="10,0,10,0"/>
+            </FlexLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
